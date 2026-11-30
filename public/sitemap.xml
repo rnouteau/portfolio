@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://robin-nouteau.netlify.app/fr</loc><xhtml:link rel="alternate" hreflang="en" href="https://robin-nouteau.netlify.app/en"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/en</loc><xhtml:link rel="alternate" hreflang="fr" href="https://robin-nouteau.netlify.app/fr"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/fr/projets</loc><xhtml:link rel="alternate" hreflang="en" href="https://robin-nouteau.netlify.app/en/projects"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/en/projects</loc><xhtml:link rel="alternate" hreflang="fr" href="https://robin-nouteau.netlify.app/fr/projets"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/fr/projets/sportai</loc><xhtml:link rel="alternate" hreflang="en" href="https://robin-nouteau.netlify.app/en/projects/sportai"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/en/projects/sportai</loc><xhtml:link rel="alternate" hreflang="fr" href="https://robin-nouteau.netlify.app/fr/projets/sportai"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/fr/projets/trippilot</loc><xhtml:link rel="alternate" hreflang="en" href="https://robin-nouteau.netlify.app/en/projects/trippilot"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/en/projects/trippilot</loc><xhtml:link rel="alternate" hreflang="fr" href="https://robin-nouteau.netlify.app/fr/projets/trippilot"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/fr/experiences</loc><xhtml:link rel="alternate" hreflang="en" href="https://robin-nouteau.netlify.app/en/experience"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/en/experience</loc><xhtml:link rel="alternate" hreflang="fr" href="https://robin-nouteau.netlify.app/fr/experiences"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/fr/experiences/spash-tennis</loc><xhtml:link rel="alternate" hreflang="en" href="https://robin-nouteau.netlify.app/en/experience/spash-tennis"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/en/experience/spash-tennis</loc><xhtml:link rel="alternate" hreflang="fr" href="https://robin-nouteau.netlify.app/fr/experiences/spash-tennis"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/fr/experiences/aleane</loc><xhtml:link rel="alternate" hreflang="en" href="https://robin-nouteau.netlify.app/en/experience/aleane"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/en/experience/aleane</loc><xhtml:link rel="alternate" hreflang="fr" href="https://robin-nouteau.netlify.app/fr/experiences/aleane"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/fr/a-propos</loc><xhtml:link rel="alternate" hreflang="en" href="https://robin-nouteau.netlify.app/en/about"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/en/about</loc><xhtml:link rel="alternate" hreflang="fr" href="https://robin-nouteau.netlify.app/fr/a-propos"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/fr/contact</loc><xhtml:link rel="alternate" hreflang="en" href="https://robin-nouteau.netlify.app/en/contact"/></url>
+  <url><loc>https://robin-nouteau.netlify.app/en/contact</loc><xhtml:link rel="alternate" hreflang="fr" href="https://robin-nouteau.netlify.app/fr/contact"/></url>
+</urlset>

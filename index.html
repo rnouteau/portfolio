@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0E1013" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Robin Nouteau" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Robin Nouteau — Ingénieur IA &amp; vision par ordinateur</title>
+    <meta
+      name="description"
+      content="Portfolio de Robin Nouteau, ingénieur IA spécialisé en vision par ordinateur appliquée au sport."
+    />
+  </head>
+  <body>
+    <!--
+      Static copy of the contact form so that Netlify Forms detects it at deploy time.
+      The real form is rendered by React (src/components/ContactForm.tsx).
+    -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

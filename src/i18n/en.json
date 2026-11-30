@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "experiences": "Experience",
+    "about": "About",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "main": "Main navigation",
+    "switchLang": "Lire en français",
+    "skip": "Skip to content"
+  },
+  "common": {
+    "available": "Available — first AI engineer role",
+    "seeProjects": "See projects",
+    "contactMe": "Get in touch",
+    "downloadCv": "Download CV",
+    "readMore": "Read more",
+    "back": "Back",
+    "stack": "Stack",
+    "links": "Links",
+    "inProgress": "In progress",
+    "toProvide": "To provide"
+  },
+  "home": {
+    "title": "Robin Nouteau",
+    "tagline": "I turn video into data.",
+    "intro": "ESEO engineer specialised in computer vision. Detection, tracking and homography applied to sports video analysis, from the model all the way to production.",
+    "statsTitle": "Key figures from the SPASH internship",
+    "featuredProjects": "Projects",
+    "featuredExperiences": "Experience",
+    "allProjects": "All projects",
+    "allExperiences": "Full background",
+    "ctaTitle": "Let's talk",
+    "ctaText": "I'm looking for a first role as an AI or computer vision engineer, in France or abroad.",
+    "seoTitle": "Robin Nouteau — AI & computer vision engineer",
+    "seoDescription": "Portfolio of Robin Nouteau, AI engineer specialised in computer vision for sports video analysis."
+  },
+  "stats": {
+    "players": "F1 player tracking",
+    "ball": "F1 ball tracking",
+    "speed": "to process a 1-hour match",
+    "modules": "statistics modules"
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "My personal projects, from computer vision to LLM agents.",
+    "others": "Other projects",
+    "seoDescription": "Personal projects by Robin Nouteau: SportAI, TripPilot, RAG, chess AI."
+  },
+  "experiences": {
+    "title": "Professional experience",
+    "intro": "Internships and freelance work, from computer vision R&D to production deployment.",
+    "period": "Period",
+    "company": "Company",
+    "what": "What I did",
+    "education": "Education",
+    "skills": "Skills",
+    "seoDescription": "Background of Robin Nouteau: SPASH, Aléane, Allegro MicroSystems, ESEO."
+  },
+  "skills": {
+    "vision": "Computer vision",
+    "ml": "ML / LLM",
+    "engineering": "Engineering",
+    "web": "Web"
+  },
+  "detail": {
+    "context": "Context",
+    "whatIDid": "What I did",
+    "architecture": "Architecture",
+    "results": "Results",
+    "media": "Visual",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This project doesn't exist or has moved."
+  },
+  "about": {
+    "title": "About",
+    "lead": "A recent ESEO graduate, I spent six months in SPASH's AI team building a pipeline that analyses tennis matches from a single camera.",
+    "p1": "What I enjoy: taking raw video and getting reliable data out of it. Detect, track, project onto the court, then count.",
+    "p2": "I'm now building SportAI, my own video analysis project, adding what school teaches little of: testing, continuous integration, MLOps.",
+    "howTitle": "How I work",
+    "how1Title": "Simple first",
+    "how1": "I'd rather ship general code that works in 70% of cases than a solution tuned for a single one.",
+    "how2Title": "Honest numbers",
+    "how2": "I measure, compare against a baseline, and also show what doesn't work yet.",
+    "how3Title": "Tested and versioned",
+    "how3": "Regression tests, CI and metric tracking are part of the project from day one.",
+    "elseTitle": "Away from the keyboard",
+    "else": "I run regularly. Based in Saumur, France, open to relocating, including abroad.",
+    "photo": "Photo of Robin",
+    "seoDescription": "Who Robin Nouteau is, AI and computer vision engineer."
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "A job offer, a freelance mission or a question about a project? Drop me a line.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "sending": "Sending…",
+    "success": "Thanks, your message is on its way. I'll get back to you soon.",
+    "error": "Sending failed. Please try again or email me directly.",
+    "required": "This field is required.",
+    "invalidEmail": "Invalid email address.",
+    "tooShort": "Your message should be at least 10 characters long.",
+    "direct": "Or directly",
+    "honeypot": "Leave this field empty",
+    "seoDescription": "Get in touch with Robin Nouteau."
+  },
+  "notFound": {
+    "title": "Out of bounds",
+    "text": "This page doesn't exist.",
+    "home": "Back to home"
+  },
+  "footer": {
+    "built": "Designed and built with React + TypeScript."
+  }
+}

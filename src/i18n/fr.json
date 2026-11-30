@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "projects": "Projets",
+    "experiences": "Expériences",
+    "about": "À propos",
+    "contact": "Contact",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "main": "Navigation principale",
+    "switchLang": "Read in English",
+    "skip": "Aller au contenu"
+  },
+  "common": {
+    "available": "Disponible — premier poste ingénieur IA",
+    "seeProjects": "Voir les projets",
+    "contactMe": "Me contacter",
+    "downloadCv": "Télécharger le CV",
+    "readMore": "Voir le détail",
+    "back": "Retour",
+    "stack": "Stack",
+    "links": "Liens",
+    "inProgress": "En cours",
+    "toProvide": "À fournir"
+  },
+  "home": {
+    "title": "Robin Nouteau",
+    "tagline": "Je transforme de la vidéo en données.",
+    "intro": "Ingénieur ESEO spécialisé en vision par ordinateur. Détection, tracking et homographie appliqués à l'analyse vidéo du sport, du modèle jusqu'à la mise en production.",
+    "statsTitle": "Chiffres clés du stage SPASH",
+    "featuredProjects": "Projets",
+    "featuredExperiences": "Expériences",
+    "allProjects": "Tous les projets",
+    "allExperiences": "Tout le parcours",
+    "ctaTitle": "On en parle ?",
+    "ctaText": "Je cherche un premier poste d'ingénieur IA ou vision par ordinateur, en France ou à l'étranger.",
+    "seoTitle": "Robin Nouteau — Ingénieur IA & vision par ordinateur",
+    "seoDescription": "Portfolio de Robin Nouteau, ingénieur IA spécialisé en vision par ordinateur appliquée à l'analyse vidéo du sport."
+  },
+  "stats": {
+    "players": "F1 tracking joueurs",
+    "ball": "F1 tracking balle",
+    "speed": "pour traiter 1 h de match",
+    "modules": "modules de statistiques"
+  },
+  "projects": {
+    "title": "Projets",
+    "intro": "Mes projets personnels : de la vision par ordinateur aux agents LLM.",
+    "others": "Autres projets",
+    "seoDescription": "Projets personnels de Robin Nouteau : SportAI, TripPilot, RAG, IA d'échecs."
+  },
+  "experiences": {
+    "title": "Expériences professionnelles",
+    "intro": "Stages et missions, de la R&D en vision par ordinateur à la mise en production.",
+    "period": "Période",
+    "company": "Entreprise",
+    "what": "Ce que j'ai fait",
+    "education": "Formation",
+    "skills": "Compétences",
+    "seoDescription": "Parcours de Robin Nouteau : SPASH, Aléane, Allegro MicroSystems, ESEO."
+  },
+  "skills": {
+    "vision": "Vision par ordinateur",
+    "ml": "ML / LLM",
+    "engineering": "Ingénierie",
+    "web": "Web"
+  },
+  "detail": {
+    "context": "Contexte",
+    "whatIDid": "Ce que j'ai fait",
+    "architecture": "Architecture",
+    "results": "Résultats",
+    "media": "Visuel",
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "Ce projet n'existe pas ou a changé d'adresse."
+  },
+  "about": {
+    "title": "À propos",
+    "lead": "Fraîchement diplômé de l'ESEO, j'ai passé six mois dans l'équipe IA de SPASH à construire un pipeline d'analyse de matchs de tennis à partir d'une seule caméra.",
+    "p1": "Ce qui me plaît : prendre une vidéo brute et en sortir des données fiables. Détecter, suivre, projeter sur le terrain, puis compter.",
+    "p2": "Aujourd'hui je continue sur SportAI, mon propre projet d'analyse vidéo, en y ajoutant ce qu'on apprend peu à l'école : tests, intégration continue, MLOps.",
+    "howTitle": "Ma façon de travailler",
+    "how1Title": "Simple d'abord",
+    "how1": "Je préfère un code général qui marche dans 70 % des cas à une solution réglée pour un seul.",
+    "how2Title": "Des chiffres honnêtes",
+    "how2": "Je mesure, je compare à une référence et je montre aussi ce qui ne marche pas encore.",
+    "how3Title": "Testé et versionné",
+    "how3": "Tests de non-régression, CI et suivi des métriques font partie du projet dès le début.",
+    "elseTitle": "En dehors du code",
+    "else": "Je cours régulièrement. Basé à Saumur, ouvert à la mobilité, y compris à l'étranger.",
+    "photo": "Photo de Robin",
+    "seoDescription": "Qui est Robin Nouteau, ingénieur IA et vision par ordinateur."
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Une offre, une mission ou une question sur un projet ? Écrivez-moi.",
+    "name": "Nom",
+    "email": "E-mail",
+    "message": "Message",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "success": "Merci, votre message est bien parti. Je vous réponds rapidement.",
+    "error": "L'envoi a échoué. Réessayez ou écrivez-moi directement par e-mail.",
+    "required": "Ce champ est obligatoire.",
+    "invalidEmail": "Adresse e-mail invalide.",
+    "tooShort": "Le message doit faire au moins 10 caractères.",
+    "direct": "Ou directement",
+    "honeypot": "Ne pas remplir ce champ",
+    "seoDescription": "Contacter Robin Nouteau."
+  },
+  "notFound": {
+    "title": "Hors du court",
+    "text": "Cette page n'existe pas.",
+    "home": "Retour à l'accueil"
+  },
+  "footer": {
+    "built": "Conçu et développé en React + TypeScript."
+  }
+}

@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+/* Design tokens — colours from mock-up A, typography from mock-up C. */
+@theme {
+  --color-canvas: #0e1013;
+  --color-surface: #14171b;
+  --color-surface-2: #1a1e23;
+  --color-line: #23262b;
+  --color-line-strong: #2e3238;
+  --color-ink: #e8eaed;
+  --color-ink-soft: #b5bac1;
+  --color-ink-muted: #9aa0a6;
+  --color-accent: #c6f432;
+  --color-accent-strong: #d7ff4f;
+  --color-on-accent: #0e1013;
+  --color-detect-2: #7fd4ff;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
