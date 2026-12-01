@@ -4,7 +4,7 @@ export const SITE = {
   name: 'Robin Nouteau',
   url: 'https://robinnouteau.netlify.app',
   email: 'robinnouteau@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/robin-nouteau-8517a5241',
+  linkedin: 'https://www.linkedin.com/in/robin-nouteau',
   github: 'https://github.com/rnouteau',
   photo: { webp: '/photo-robin.webp', jpg: '/photo-robin.jpg' },
   // Only a French CV exists for now: the English file is a copy until an English CV is provided.
