@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach, vi } from 'vitest'
+import { afterEach, beforeEach, vi } from 'vitest'
 
 afterEach(() => {
   cleanup()
@@ -16,5 +16,6 @@ class IntersectionObserverStub {
     return []
   }
 }
-vi.stubGlobal('IntersectionObserver', IntersectionObserverStub)
+// Stubbed before each test: some tests call vi.unstubAllGlobals() to reset fetch.
+beforeEach(() => vi.stubGlobal('IntersectionObserver', IntersectionObserverStub))
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo

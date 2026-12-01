@@ -38,10 +38,10 @@ export function LangLayout() {
       <m.main
         id="content"
         key={pathname}
-        className="mx-auto w-full max-w-6xl flex-1 px-5 md:px-8"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3 }}
+        className="w-full flex-1"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
       >
         <Suspense fallback={<div className="min-h-[60vh]" />}>
           <Outlet />

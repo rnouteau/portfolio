@@ -3,6 +3,7 @@ import { ProjectCard } from '../components/ProjectCard'
 import { Reveal } from '../components/Reveal'
 import { Seo } from '../components/Seo'
 import { PageHeader, SectionTitle } from '../components/ui/Headings'
+import { Section } from '../components/ui/Section'
 import { PROJECTS } from '../data/projects'
 
 export default function Projects() {
@@ -13,30 +14,30 @@ export default function Projects() {
   return (
     <>
       <Seo title={t('projects.title')} description={t('projects.seoDescription')} />
-      <PageHeader
-        eyebrow={`./${t('nav.projects').toLowerCase()}`}
-        title={t('projects.title')}
-        intro={t('projects.intro')}
-      />
+      <PageHeader title={t('projects.title')} intro={t('projects.intro')} tone="project" />
 
-      <section className="grid gap-5 py-12 md:grid-cols-2">
-        {withPage.map((project, index) => (
-          <Reveal key={project.slug} delay={index * 0.08}>
-            <ProjectCard project={project} large />
-          </Reveal>
-        ))}
-      </section>
-
-      <section aria-labelledby="other-projects" className="flex flex-col gap-8 pt-8 pb-24">
-        <SectionTitle id="other-projects">{t('projects.others')}</SectionTitle>
+      <Section>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {others.map((project, index) => (
-            <Reveal key={project.slug} delay={index * 0.06}>
-              <ProjectCard project={project} />
+          {withPage.map((project, index) => (
+            <Reveal key={project.slug} delay={index * 0.08}>
+              <ProjectCard project={project} large />
             </Reveal>
           ))}
         </div>
-      </section>
+      </Section>
+
+      <Section labelledBy="other-projects" alt>
+        <div className="flex flex-col gap-8">
+          <SectionTitle id="other-projects">{t('projects.others')}</SectionTitle>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {others.map((project, index) => (
+              <Reveal key={project.slug} delay={index * 0.06}>
+                <ProjectCard project={project} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </Section>
     </>
   )
 }

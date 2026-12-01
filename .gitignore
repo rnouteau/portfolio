@@ -26,3 +26,6 @@ coverage
 playwright-report
 test-results
 .lighthouseci
+
+# Fichiers sources fournis (photo, CV, liens), déjà intégrés dans public/
+pictures/

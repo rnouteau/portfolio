@@ -19,12 +19,13 @@ export default function ExperienceDetail() {
     <>
       <Seo title={experience.company} description={experience.summary[lang]} />
       <CaseStudyView
-        eyebrow={`${experience.role[lang]} · ${experience.period[lang]} · ${experience.place[lang]}`}
+        kicker={`${experience.role[lang]} · ${experience.period[lang]} · ${experience.place[lang]}`}
         title={experience.company}
         summary={experience.summary[lang]}
         stack={experience.stack}
         study={experience.caseStudy}
         backTo={path(lang, 'experiences')}
+        tone="experience"
         backLabel={t('nav.experiences')}
       />
     </>

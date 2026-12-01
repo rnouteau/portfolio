@@ -1,24 +1,23 @@
 import type { Lang } from '../lib/routes'
 
-/**
- * Personal links. TODO(Robin): replace the placeholders with your real addresses.
- */
 export const SITE = {
   name: 'Robin Nouteau',
-  url: 'https://robin-nouteau.netlify.app',
-  email: 'ton.email@exemple.com',
-  linkedin: 'https://www.linkedin.com/in/TON-PROFIL',
-  github: 'https://github.com/TON-COMPTE',
+  url: 'https://robinnouteau.netlify.app',
+  email: 'robinnouteau@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/robin-nouteau-8517a5241',
+  github: 'https://github.com/rnouteau',
+  photo: { webp: '/photo-robin.webp', jpg: '/photo-robin.jpg' },
+  // Only a French CV exists for now: the English file is a copy until an English CV is provided.
   cv: {
     fr: '/cv/robin-nouteau-cv-fr.pdf',
     en: '/cv/robin-nouteau-cv-en.pdf',
   } satisfies Record<Lang, string>,
 }
 
-/** Headline figures shown on the home page (from the SPASH internship). */
+/** Headline results shown on the home page, from several projects. */
 export const KEY_STATS = [
-  { value: '93,8 %', valueEn: '93.8%', key: 'stats.players' },
-  { value: '88,4 %', valueEn: '88.4%', key: 'stats.ball' },
-  { value: '< 15 min', valueEn: '< 15 min', key: 'stats.speed' },
-  { value: '19', valueEn: '19', key: 'stats.modules' },
+  { to: 94, decimals: 0, prefix: '', suffix: ' %', key: 'stats.players' },
+  { to: 0.83, decimals: 2, prefix: '', suffix: '', key: 'stats.events' },
+  { to: 480, decimals: 0, prefix: '', suffix: '', key: 'stats.species' },
+  { to: 15, decimals: 0, prefix: '< ', suffix: ' min', key: 'stats.speed' },
 ] as const

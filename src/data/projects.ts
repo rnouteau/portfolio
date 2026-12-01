@@ -1,154 +1,185 @@
 import type { Project } from './types'
 
-/**
- * Personal projects. Order = display order.
- * Text between [brackets] is still to be written (TODO Robin).
- */
+const GH = 'https://github.com/rnouteau'
+const code = (repo: string) => ({
+  label: { fr: 'Code sur GitHub', en: 'Code on GitHub' },
+  href: `${GH}/${repo}`,
+})
+
+/** Personal projects, in display order. Projects with a case study get their own page. */
 export const PROJECTS: Project[] = [
   {
     slug: 'sportai',
     title: 'SportAI',
-    kind: { fr: 'Projet phare · vision par ordinateur', en: 'Flagship · computer vision' },
+    kind: { fr: 'Vision par ordinateur · projet phare', en: 'Computer vision · flagship' },
     summary: {
-      fr: "Pipeline d'analyse vidéo de tennis destiné aux professionnels : détection de la balle, des joueurs et des lignes du court, avec tests et intégration continue.",
-      en: 'Tennis video analysis pipeline for professionals: ball, player and court-line detection, with tests and continuous integration.',
+      fr: "Pipeline d'analyse vidéo de tennis : détection de la balle, des joueurs et du court, événements de jeu et statistiques, affichés dans une app web React + TypeScript.",
+      en: 'Tennis video analysis pipeline: ball, player and court detection, game events and statistics, shown in a React + TypeScript web app.',
     },
-    stack: ['PyTorch', 'TrackNet', 'YOLO11', 'MLflow', 'pytest', 'GitHub Actions'],
+    stack: ['PyTorch', 'YOLO11', 'TrackNet', 'FastAPI', 'React', 'pytest', 'GitHub Actions'],
+    thumb: 'court',
+    repo: `${GH}/SportAI`,
     status: 'in-progress',
     featured: true,
     caseStudy: {
-      mediaPlaceholder: {
-        fr: 'GIF : tracking des joueurs, de la balle et des lignes du court',
-        en: 'GIF: player, ball and court-line tracking',
+      heroVisual: 'court',
+      highlights: {
+        problem: {
+          fr: 'Les statistiques de match coûtent cher à produire à la main.',
+          en: 'Match statistics are expensive to produce by hand.',
+        },
+        did: {
+          fr: "Un pipeline complet, de la vidéo brute jusqu'aux stats, avec une API et une app web.",
+          en: 'A full pipeline from raw video to stats, with an API and a web app.',
+        },
+        result: {
+          fr: 'Services, frappes et rebonds détectés avec une F1 de 0,83 sur 11 clips annotés.',
+          en: 'Serves, hits and bounces detected with an F1 of 0.83 on 11 annotated clips.',
+        },
       },
       context: {
-        fr: "Les statistiques de match (vitesse de balle, distance parcourue, zones de frappe) coûtent cher à produire. SportAI vise à les extraire automatiquement d'une simple vidéo de tennis, pour des joueurs et entraîneurs professionnels. C'est aussi mon terrain d'entraînement pour tout ce qui fait un projet ML en production : tests, CI/CD, suivi des métriques.",
-        en: 'Match statistics (ball speed, distance covered, hitting zones) are expensive to produce. SportAI aims to extract them automatically from a plain tennis video, for professional players and coaches. It is also my training ground for everything a production ML project needs: testing, CI/CD, metric tracking.',
+        fr: "SportAI extrait automatiquement les statistiques d'un match de tennis à partir d'une simple vidéo : déplacements des joueurs, frappes, rebonds, échanges. C'est aussi mon terrain d'entraînement pour tout ce qui fait un projet ML solide : modèle de données typé, tests, intégration continue, suivi des métriques.",
+        en: 'SportAI automatically extracts tennis match statistics from a plain video: player movement, hits, bounces, rallies. It is also my training ground for everything a solid ML project needs: a typed data model, tests, continuous integration, metric tracking.',
       },
       whatIDid: {
         fr: [
-          'Détection de la balle avec TrackNet, exportée en TorchScript.',
-          "Détection des joueurs avec YOLO11s (Ultralytics), entraînement suivi dans MLflow et outil d'annotation dédié.",
-          "Détection des lignes du court avec YOLO11 pose : 14 points de référence ITF, avec son propre outil d'annotation.",
-          "Tests unitaires, d'intégration (vidéo synthétique, faux modèle), de propriétés (Hypothesis) et de non-régression avec baselines versionnées.",
-          'CI GitHub Actions : matrice Python 3.11–3.12, ruff, mypy, couverture Codecov, tests de non-régression nocturnes avec suivi du F1.',
+          'Trois modèles : TrackNet (TorchScript) pour la balle, YOLO pour les joueurs, YOLO11 pose pour les 14 points du court et l’homographie.',
+          'Statistiques : position des joueurs sur le court en mètres, distance parcourue et vitesses, détection des services, frappes et rebonds par des règles physiques générales (pas de réglage par vidéo).',
+          'Rendus : vidéo annotée et cartes de chaleur des joueurs.',
+          'API FastAPI en lecture seule et app web React + TypeScript : vidéo avec frise des événements, carte des rebonds, statistiques par joueur.',
+          'Qualité : tests unitaires, d’intégration et de non-régression, couverture Codecov, CI GitHub Actions avec suivi nocturne du F1.',
         ],
         en: [
-          'Ball detection with TrackNet, exported to TorchScript.',
-          'Player detection with YOLO11s (Ultralytics), training tracked in MLflow, with a dedicated annotation tool.',
-          'Court-line detection with YOLO11 pose: 14 ITF reference points, with its own annotation tool.',
-          'Unit, integration (synthetic video, fake model), property-based (Hypothesis) and regression tests against versioned baselines.',
-          'GitHub Actions CI: Python 3.11–3.12 matrix, ruff, mypy, Codecov coverage, nightly regression tests tracking F1.',
+          'Three models: TrackNet (TorchScript) for the ball, YOLO for players, YOLO11 pose for the 14 court keypoints and the homography.',
+          'Statistics: player court position in metres, distance and speeds, serve / hit / bounce detection with general physical rules (no per-video tuning).',
+          'Outputs: annotated video and player heatmaps.',
+          'Read-only FastAPI API and a React + TypeScript web app: video with an event timeline, bounce map, per-player stats.',
+          'Quality: unit, integration and regression tests, Codecov coverage, GitHub Actions CI with nightly F1 tracking.',
         ],
       },
       architecture: [
         {
-          title: { fr: 'Lecture vidéo', en: 'Video reader' },
-          detail: {
-            fr: "Lecture séquentielle par triplets d'images.",
-            en: 'Sequential reading in frame triplets.',
-          },
+          title: { fr: 'Vidéo', en: 'Video' },
+          detail: { fr: 'Lecture OpenCV, config YAML.', en: 'OpenCV reader, YAML config.' },
         },
         {
-          title: { fr: 'Balle', en: 'Ball' },
-          detail: { fr: 'TrackNet (TorchScript).', en: 'TrackNet (TorchScript).' },
+          title: { fr: 'Modèles', en: 'Models' },
+          detail: { fr: 'Balle, joueurs, court.', en: 'Ball, players, court.' },
         },
         {
-          title: { fr: 'Joueurs', en: 'Players' },
-          detail: { fr: 'YOLO11s fine-tuné.', en: 'Fine-tuned YOLO11s.' },
-        },
-        {
-          title: { fr: 'Court', en: 'Court' },
-          detail: { fr: 'YOLO11 pose, 14 points ITF.', en: 'YOLO11 pose, 14 ITF keypoints.' },
-        },
-        {
-          title: { fr: 'Tracking', en: 'Tracking' },
-          detail: {
-            fr: 'Suivi des joueurs filtré par homographie (en cours).',
-            en: 'Player tracking filtered by homography (in progress).',
-          },
+          title: { fr: 'Analyse typée', en: 'Typed analysis' },
+          detail: { fr: 'Dataclasses ↔ JSON stable.', en: 'Dataclasses ↔ stable JSON.' },
         },
         {
           title: { fr: 'Statistiques', en: 'Statistics' },
-          detail: {
-            fr: 'Événements et stats de fin de partie (à venir).',
-            en: 'Events and end-of-match stats (coming).',
+          detail: { fr: 'Déplacements, événements, échanges.', en: 'Movement, events, rallies.' },
+        },
+        {
+          title: { fr: 'API', en: 'API' },
+          detail: { fr: 'FastAPI, schémas OpenAPI.', en: 'FastAPI, OpenAPI schemas.' },
+        },
+        {
+          title: { fr: 'App web', en: 'Web app' },
+          detail: { fr: 'React, TypeScript, Tailwind.', en: 'React, TypeScript, Tailwind.' },
+        },
+      ],
+      results: [
+        {
+          value: { fr: '0,83', en: '0.83' },
+          label: {
+            fr: 'F1 détection d’événements (98 événements)',
+            en: 'event detection F1 (98 events)',
+          },
+        },
+        {
+          value: { fr: '≈ 6 ms', en: '≈ 6 ms' },
+          label: { fr: 'erreur moyenne de timing', en: 'mean timing error' },
+        },
+        {
+          value: { fr: '14', en: '14' },
+          label: {
+            fr: 'points du court pour l’homographie',
+            en: 'court keypoints for the homography',
           },
         },
       ],
       sections: [
         {
-          title: { fr: 'Feuille de route', en: 'Roadmap' },
+          title: { fr: 'Prochaines étapes', en: 'Next steps' },
           items: {
             fr: [
-              'Homographie complète et tracking des joueurs.',
-              'Application React + TypeScript pour afficher les statistiques.',
-              'Annotation de la balle et des événements, puis détection des frappes, rebonds et services.',
               'Ré-identification des joueurs aux changements de côté.',
+              'Pipelines d’entraînement reproductibles.',
               'Docker, déploiement cloud et Kubernetes.',
             ],
             en: [
-              'Full homography and player tracking.',
-              'React + TypeScript app to display the statistics.',
-              'Ball and event annotation, then hit, bounce and serve detection.',
               'Player re-identification across side changes.',
+              'Reproducible training pipelines.',
               'Docker, cloud deployment and Kubernetes.',
             ],
           },
         },
       ],
-      links: [
-        {
-          label: { fr: 'Code sur GitHub', en: 'Code on GitHub' },
-          href: 'https://github.com/TON-COMPTE/sportai',
-        },
-      ],
+      links: [code('SportAI')],
     },
   },
   {
     slug: 'trippilot',
     title: 'TripPilot',
-    kind: { fr: 'Agent LLM', en: 'LLM agent' },
+    kind: { fr: 'LLM & agents', en: 'LLMs & agents' },
     summary: {
-      fr: "Agent qui planifie un voyage de bout en bout : il comprend les envies, consulte la météo, choisit les lieux, estime le budget et rédige l'itinéraire.",
-      en: 'An agent that plans a trip end to end: it understands what you want, checks the weather, picks places, estimates the budget and writes the itinerary.',
+      fr: 'Agent qui transforme « Lisbonne en mai pendant 5 jours » en itinéraire jour par jour, avec météo attendue, lieux à visiter et budget.',
+      en: 'An agent that turns “Lisbon in May for 5 days” into a day-by-day itinerary with expected weather, places to visit and a budget.',
     },
-    stack: ['LangGraph', 'Ollama', 'Qwen 2.5', 'Open-Meteo', 'OpenTripMap'],
+    stack: ['LangGraph', 'Ollama', 'Pydantic', 'FastAPI', 'Docker', 'pytest'],
+    thumb: 'route',
+    repo: `${GH}/TripPilot`,
     featured: true,
     caseStudy: {
-      mediaPlaceholder: {
-        fr: "Exemple d'itinéraire généré",
-        en: 'Example of a generated itinerary',
+      highlights: {
+        problem: {
+          fr: 'Préparer un voyage demande de croiser météo, lieux et budget à la main.',
+          en: 'Planning a trip means cross-checking weather, places and budget by hand.',
+        },
+        did: {
+          fr: 'Un agent LangGraph qui combine un LLM local et des API de données ouvertes.',
+          en: 'A LangGraph agent combining a local LLM with open data APIs.',
+        },
+        result: {
+          fr: 'Une API FastAPI dockerisée, évaluée sur 14 requêtes types.',
+          en: 'A dockerised FastAPI API, evaluated on 14 typical requests.',
+        },
       },
       context: {
-        fr: "Projet vitrine pour montrer la conception d'un agent à appels d'outils : plusieurs étapes spécialisées, des données externes réelles et un modèle open source qui tourne en local.",
-        en: 'A showcase project on designing a tool-calling agent: several specialised steps, real external data and an open-source model running locally.',
+        fr: "Projet vitrine sur la conception d'un agent à appels d'outils : chaque étape a une responsabilité claire, les faits viennent d'API ouvertes et le LLM ne sert qu'à comprendre la demande et rédiger.",
+        en: 'A showcase project on designing a tool-calling agent: each step has one clear job, facts come from open APIs and the LLM is only used to understand the request and write.',
       },
       whatIDid: {
         fr: [
-          'Graphe LangGraph à plusieurs nœuds, chacun avec une responsabilité claire.',
-          'Extraction des préférences du voyageur par sortie structurée du LLM.',
-          'Appels à Open-Meteo (météo historique) et OpenTripMap (lieux filtrés selon les envies).',
-          'Modèle qwen2.5:7b servi par Ollama, avec un cache disque des appels LLM pour itérer vite.',
+          'Graphe LangGraph : extraction des préférences, validation, météo, lieux, budget, itinéraire, avec des branches de clarification et d’erreur.',
+          'Extraction contrainte par schéma (Pydantic) et recherche de la meilleure période par score climatique sur plusieurs années (Open-Meteo).',
+          'Lieux OpenTripMap choisis selon les envies, modèle qwen2.5 servi par Ollama, cache des appels LLM.',
+          'API FastAPI, Docker Compose, tests pytest, CI, et un jeu d’évaluation de 14 cas pour éviter les régressions de prompt.',
         ],
         en: [
-          'Multi-node LangGraph graph, each node with a single responsibility.',
-          "Traveller preference extraction through the LLM's structured output.",
-          'Calls to Open-Meteo (historical weather) and OpenTripMap (places filtered by interests).',
-          'qwen2.5:7b served by Ollama, with an on-disk cache of LLM calls for fast iteration.',
+          'LangGraph graph: preference extraction, validation, weather, places, budget, itinerary, with clarification and error branches.',
+          'Schema-constrained extraction (Pydantic) and best-period search by climate score over several years (Open-Meteo).',
+          'OpenTripMap places picked by interests, qwen2.5 served by Ollama, LLM call cache.',
+          'FastAPI API, Docker Compose, pytest tests, CI, and a 14-case evaluation set to catch prompt regressions.',
         ],
       },
       architecture: [
         {
           title: { fr: 'Préférences', en: 'Preferences' },
-          detail: {
-            fr: 'Extraction structurée par le LLM.',
-            en: 'Structured extraction by the LLM.',
-          },
+          detail: { fr: 'LLM → JSON structuré.', en: 'LLM → structured JSON.' },
+        },
+        {
+          title: { fr: 'Validation', en: 'Validation' },
+          detail: { fr: 'Demande de précision si besoin.', en: 'Asks for details if needed.' },
         },
         {
           title: { fr: 'Météo', en: 'Weather' },
-          detail: { fr: 'Historique Open-Meteo.', en: 'Open-Meteo history.' },
+          detail: { fr: 'Climat historique Open-Meteo.', en: 'Open-Meteo climate history.' },
         },
         {
           title: { fr: 'Lieux', en: 'Places' },
@@ -159,40 +190,153 @@ export const PROJECTS: Project[] = [
         },
         {
           title: { fr: 'Budget', en: 'Budget' },
-          detail: { fr: 'Estimation du coût du séjour.', en: 'Trip cost estimate.' },
+          detail: { fr: 'Estimation heuristique.', en: 'Heuristic estimate.' },
         },
         {
           title: { fr: 'Itinéraire', en: 'Itinerary' },
-          detail: { fr: 'Génération du plan jour par jour.', en: 'Day-by-day plan generation.' },
+          detail: { fr: 'Rédaction jour par jour.', en: 'Day-by-day writing.' },
         },
       ],
-      links: [
-        {
-          label: { fr: 'Code sur GitHub', en: 'Code on GitHub' },
-          href: 'https://github.com/TON-COMPTE/trippilot',
-        },
-      ],
+      links: [code('TripPilot')],
     },
   },
   {
-    slug: 'rag-recettes',
-    title: 'RAG recettes',
-    kind: { fr: 'RAG', en: 'RAG' },
+    slug: 'recoplant',
+    title: 'RecoPlant',
+    kind: {
+      fr: 'Vision par ordinateur · projet de fin d’études',
+      en: 'Computer vision · final-year project',
+    },
     summary: {
-      fr: 'Génération de recettes augmentée par la recherche dans une base de recettes indexée.',
-      en: 'Recipe generation augmented by search over an indexed recipe base.',
+      fr: 'Application mobile qui reconnaît 480 espèces de plantes et détecte leurs maladies, même hors ligne.',
+      en: 'A mobile app that recognises 480 plant species and detects their diseases, even offline.',
     },
-    stack: ['Ollama', 'Elasticsearch', 'Python'],
+    stack: ['PyTorch', 'EfficientNet', 'TFLite', 'Flutter', 'Firebase'],
+    thumb: 'plant',
+    repo: `${GH}/RecoPlant`,
+    featured: true,
+    caseStudy: {
+      highlights: {
+        problem: {
+          fr: 'Identifier une plante ou une maladie sur le terrain, souvent sans réseau.',
+          en: 'Identifying a plant or a disease in the field, often without network.',
+        },
+        did: {
+          fr: 'Des modèles de classification embarqués dans une app Flutter, avec un repli sur une API cloud.',
+          en: 'Classification models embedded in a Flutter app, with a cloud API fallback.',
+        },
+        result: {
+          fr: '480 espèces reconnues, 72 % de bonnes réponses sur 30 000 images de test.',
+          en: '480 species recognised, 72% correct on 30,000 test images.',
+        },
+      },
+      context: {
+        fr: "Projet de fin d'études : une application mobile de reconnaissance de plantes et de détection de maladies, qui fonctionne hors ligne grâce aux modèles embarqués et bascule sur une API cloud quand une connexion est disponible.",
+        en: 'Final-year project: a mobile app for plant recognition and disease detection that works offline thanks to embedded models and switches to a cloud API when a connection is available.',
+      },
+      whatIDid: {
+        fr: [
+          'Préparation des données : nettoyage et équilibrage de PlantNet, FLAVIA et PlantVillage.',
+          'Entraînement d’un classifieur EfficientNet sur 480 espèces, évaluation par classe et matrices de confusion.',
+          'Export mobile : TorchScript (PyTorch Lite) pour les espèces, TFLite pour les maladies.',
+          'Application Flutter : photo ou galerie, inférence locale ou cloud, comptes Firebase, points, favoris et mini-jeu « devine la plante ».',
+        ],
+        en: [
+          'Data preparation: cleaning and balancing PlantNet, FLAVIA and PlantVillage.',
+          'Training an EfficientNet classifier on 480 species, per-class evaluation and confusion matrices.',
+          'Mobile export: TorchScript (PyTorch Lite) for species, TFLite for diseases.',
+          'Flutter app: camera or gallery, local or cloud inference, Firebase accounts, points, favourites and a “guess the plant” game.',
+        ],
+      },
+      architecture: [
+        {
+          title: { fr: 'Données', en: 'Data' },
+          detail: { fr: 'PlantNet, FLAVIA, PlantVillage.', en: 'PlantNet, FLAVIA, PlantVillage.' },
+        },
+        {
+          title: { fr: 'Entraînement', en: 'Training' },
+          detail: { fr: 'EfficientNet, PyTorch.', en: 'EfficientNet, PyTorch.' },
+        },
+        {
+          title: { fr: 'Évaluation', en: 'Evaluation' },
+          detail: { fr: 'Précision par classe.', en: 'Per-class accuracy.' },
+        },
+        {
+          title: { fr: 'Export mobile', en: 'Mobile export' },
+          detail: { fr: 'TorchScript et TFLite.', en: 'TorchScript and TFLite.' },
+        },
+        {
+          title: { fr: 'App Flutter', en: 'Flutter app' },
+          detail: {
+            fr: 'Hors ligne, repli cloud, Firebase.',
+            en: 'Offline, cloud fallback, Firebase.',
+          },
+        },
+      ],
+      results: [
+        {
+          value: { fr: '480', en: '480' },
+          label: { fr: 'espèces reconnues', en: 'species recognised' },
+        },
+        {
+          value: { fr: '72 %', en: '72%' },
+          label: { fr: 'de bonnes réponses (top-1)', en: 'correct answers (top-1)' },
+        },
+        {
+          value: { fr: '30 075', en: '30,075' },
+          label: { fr: 'images de test', en: 'test images' },
+        },
+      ],
+      links: [code('RecoPlant')],
+    },
   },
   {
-    slug: 'ia-echecs',
-    title: "IA d'échecs",
+    slug: 'chessagent',
+    title: 'ChessAgent',
     kind: { fr: 'Apprentissage par renforcement', en: 'Reinforcement learning' },
     summary: {
-      fr: "Agent d'échecs entraîné par apprentissage par renforcement. [Détails à compléter]",
-      en: 'Chess agent trained with reinforcement learning. [Details to add]',
+      fr: "Jeu d'échecs avec plusieurs IA : alpha-bêta, réseau politique/valeur entraîné par self-play, et Stockfish pour comparer.",
+      en: 'A chess game with several AIs: alpha-beta, a policy/value network trained by self-play, and Stockfish for comparison.',
     },
-    stack: ['Python', 'RL'],
+    stack: ['Python', 'PyTorch', 'python-chess', 'Tkinter', 'Stockfish'],
+    thumb: 'chess',
+    repo: `${GH}/ChessAgent`,
+  },
+  {
+    slug: 'telecom-churn',
+    title: 'Churn Prediction',
+    kind: { fr: 'Data science', en: 'Data science' },
+    summary: {
+      fr: 'Pipeline de prédiction du départ des clients télécom, entièrement piloté par configuration YAML.',
+      en: 'A customer churn prediction pipeline for telecoms, fully driven by YAML configuration.',
+    },
+    stack: ['scikit-learn', 'XGBoost', 'SMOTE', 'pandas', 'YAML'],
+    thumb: 'chart',
+    repo: `${GH}/telecom-churn-analysis`,
+  },
+  {
+    slug: 'openfood-rag',
+    title: 'OpenFood RAG',
+    kind: { fr: 'LLM & RAG', en: 'LLMs & RAG' },
+    summary: {
+      fr: 'Chatbot qui répond sur des produits alimentaires Open Food Facts, avec recherche vectorielle et LLM local.',
+      en: 'A chatbot answering questions on Open Food Facts products, with vector search and a local LLM.',
+    },
+    stack: ['Elasticsearch', 'Ollama', 'bge-m3', 'qwen2.5'],
+    thumb: 'rag',
+    repo: `${GH}/OpenFood-RAG`,
+  },
+  {
+    slug: 'stickgame',
+    title: 'StickGame',
+    kind: { fr: 'Apprentissage par renforcement', en: 'Reinforcement learning' },
+    summary: {
+      fr: 'Atelier interactif pour apprendre le Q-learning en entraînant un agent au jeu des bâtonnets.',
+      en: 'An interactive workshop to learn Q-learning by training an agent at the sticks game.',
+    },
+    stack: ['Python', 'Streamlit', 'Q-learning'],
+    thumb: 'sticks',
+    repo: `${GH}/StickGame`,
   },
   {
     slug: 'video-cuter',
@@ -200,9 +344,10 @@ export const PROJECTS: Project[] = [
     kind: { fr: 'Outil', en: 'Tool' },
     summary: {
       fr: 'Outil de bureau pour ne garder que les points dans des vidéos de match de 4 h, avec une navigation précise au clavier.',
-      en: 'Desktop tool that keeps only the rallies from 4-hour match videos, with precise keyboard navigation.',
+      en: 'A desktop tool that keeps only the rallies from 4-hour match videos, with precise keyboard navigation.',
     },
     stack: ['Python', 'tkinter', 'OpenCV'],
+    thumb: 'film',
   },
 ]
 

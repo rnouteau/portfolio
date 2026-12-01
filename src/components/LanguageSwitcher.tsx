@@ -17,12 +17,12 @@ export function LanguageSwitcher() {
       hrefLang={other}
       lang={other}
       title={t('nav.switchLang')}
-      className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-3 font-mono text-[13px] text-ink-soft transition-colors hover:border-accent hover:text-accent"
+      className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-[13px] font-semibold text-ink-soft transition-colors hover:border-ink-muted hover:text-ink"
     >
       <span className="sr-only">{t('nav.switchLang')}</span>
       <span aria-hidden="true">
         <span className="text-ink">{lang.toUpperCase()}</span>
-        <span className="mx-1 text-ink-muted">/</span>
+        <span className="mx-1.5 text-ink-muted">/</span>
         {other.toUpperCase()}
       </span>
     </Link>

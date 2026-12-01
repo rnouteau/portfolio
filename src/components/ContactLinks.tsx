@@ -7,10 +7,19 @@ import { useLang } from '../lib/useLang'
 export function ContactLinks({ vertical = false }: { vertical?: boolean }) {
   const lang = useLang()
   const { t } = useTranslation()
-  const item = 'inline-flex min-h-11 items-center font-mono text-[15px] text-ink hover:text-accent'
+  const item =
+    'group inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-ink-soft transition-colors hover:text-ink'
+  const arrow = (
+    <span
+      aria-hidden="true"
+      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    >
+      ↗
+    </span>
+  )
 
   return (
-    <ul className={`flex gap-x-7 gap-y-1 ${vertical ? 'flex-col' : 'flex-wrap'}`}>
+    <ul className={`flex gap-x-8 gap-y-1 ${vertical ? 'flex-col' : 'flex-wrap'}`}>
       <li>
         <a className={item} href={`mailto:${SITE.email}`}>
           {SITE.email}
@@ -18,12 +27,12 @@ export function ContactLinks({ vertical = false }: { vertical?: boolean }) {
       </li>
       <li>
         <a className={item} href={SITE.linkedin} target="_blank" rel="noreferrer">
-          LinkedIn ↗
+          LinkedIn {arrow}
         </a>
       </li>
       <li>
         <a className={item} href={SITE.github} target="_blank" rel="noreferrer">
-          GitHub ↗
+          GitHub {arrow}
         </a>
       </li>
       <li>

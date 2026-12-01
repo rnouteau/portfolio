@@ -13,8 +13,14 @@ export interface Link {
   href: string
 }
 
+/** Drawn motif shown on a card until a real screenshot exists. */
+export type Thumb =
+  'court' | 'route' | 'plant' | 'chess' | 'rag' | 'chart' | 'sticks' | 'film' | 'skin' | 'sensor'
+
 /** Content of a case-study page (project or professional experience). */
 export interface CaseStudy {
+  /** Three-point summary shown at the top: problem, what I did, result. */
+  highlights: { problem: Localized; did: Localized; result: Localized }
   context: Localized
   whatIDid: Localized<string[]>
   /** Ordered stages drawn as a pipeline diagram. */
@@ -23,8 +29,8 @@ export interface CaseStudy {
   /** Extra free-form sections (quality, roadmap, limits, lessons…). */
   sections?: { title: Localized; items: Localized<string[]> }[]
   links?: Link[]
-  /** Media still to be provided: rendered as a labelled placeholder. */
-  mediaPlaceholder?: Localized
+  /** Visual shown next to the title of the detail page. */
+  heroVisual?: 'court'
 }
 
 export interface Project {
@@ -33,6 +39,9 @@ export interface Project {
   kind: Localized
   summary: Localized
   stack: string[]
+  thumb: Thumb
+  /** Public GitHub repository, if any. */
+  repo?: string
   status?: 'in-progress'
   featured?: boolean
   /** Only projects with a case study get their own page. */
@@ -47,6 +56,7 @@ export interface Experience {
   period: Localized
   summary: Localized
   stack: string[]
+  thumb: Thumb
   caseStudy?: CaseStudy
 }
 

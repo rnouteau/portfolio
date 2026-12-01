@@ -1,30 +1,40 @@
 import type { Education, Experience, Localized } from './types'
 
-/**
- * Professional experience, newest first.
- * Text between [brackets] is still to be written (TODO Robin).
- * TODO(Robin): check what you may publish about SPASH (figures, diagrams, captures).
- */
+/** Professional experience, newest first. */
 export const EXPERIENCES: Experience[] = [
   {
     slug: 'spash-tennis',
     company: 'SPASH',
-    role: { fr: 'Stage ingénieur — équipe IA', en: 'Engineering intern — AI team' },
-    place: { fr: 'Vénissieux (Lyon)', en: 'Vénissieux (Lyon), France' },
+    role: {
+      fr: "Ingénieur IA — stage de fin d'études",
+      en: 'AI engineer — end-of-studies internship',
+    },
+    place: { fr: 'Lyon', en: 'Lyon, France' },
     period: { fr: 'fév. → août 2026', en: 'Feb → Aug 2026' },
     summary: {
-      fr: "POC d'analyse de matchs de tennis à partir d'une seule caméra fisheye, adapté du pipeline padel de SPASH : tracking des joueurs et de la balle, homographie, événements et moteur de statistiques.",
-      en: "Proof of concept analysing tennis matches from a single fisheye camera, adapted from SPASH's padel pipeline: player and ball tracking, homography, events and a statistics engine.",
+      fr: "Pipeline de vision par ordinateur pour analyser des matchs de tennis à partir d'une seule caméra fisheye : tracking des joueurs et de la balle, homographie, événements et moteur de statistiques.",
+      en: 'Computer vision pipeline analysing tennis matches from a single fisheye camera: player and ball tracking, homography, events and a statistics engine.',
     },
     stack: ['PyTorch', 'Ultralytics', 'BoT-SORT', 'TrackNetV3', 'MLflow', 'Pydantic'],
+    thumb: 'court',
     caseStudy: {
-      mediaPlaceholder: {
-        fr: 'Schéma du pipeline et capture annotée',
-        en: 'Pipeline diagram and annotated capture',
+      highlights: {
+        problem: {
+          fr: 'Étendre au tennis une technologie de statistiques pensée pour le padel.',
+          en: 'Extend a statistics technology built for padel to tennis.',
+        },
+        did: {
+          fr: 'Un pipeline complet : tracking, homographie, événements, 19 modules de stats.',
+          en: 'A full pipeline: tracking, homography, events, 19 statistics modules.',
+        },
+        result: {
+          fr: '94 % de F1 sur les joueurs, 88 % sur la balle, moins de 15 min pour 1 h de match.',
+          en: '94% F1 on players, 88% on the ball, under 15 min per 1-hour match.',
+        },
       },
       context: {
-        fr: "SPASH, start-up de la Sports Tech, produit des statistiques de padel à partir de vidéo. Mon stage de fin d'études consistait à étendre cette technologie au tennis, avec une contrainte contractuelle forte : traiter une heure de match en moins de 15 minutes. Le résultat est un POC intégré au pipeline global, pas encore mis en production.",
-        en: 'SPASH, a Sports Tech start-up, produces padel statistics from video. My end-of-studies internship was to extend this technology to tennis, under a strong contractual constraint: process one hour of match in under 15 minutes. The result is a proof of concept integrated into the global pipeline, not yet in production.',
+        fr: "SPASH, start-up de la Sports Tech, produit des statistiques de padel à partir de vidéo. Mon stage de fin d'études consistait à étendre cette technologie au tennis, avec une contrainte contractuelle forte : traiter une heure de match en moins de 15 minutes. Le résultat est un POC intégré au pipeline global.",
+        en: 'SPASH, a Sports Tech start-up, produces padel statistics from video. My end-of-studies internship was to extend this technology to tennis, under a strong contractual constraint: process one hour of match in under 15 minutes. The result is a proof of concept integrated into the global pipeline.',
       },
       whatIDid: {
         fr: [
@@ -33,7 +43,7 @@ export const EXPERIENCES: Experience[] = [
           'Projection sur le court par homographie planaire à 17 points.',
           'Détection heuristique des événements (services, frappes, rebonds).',
           'Moteur de statistiques en 19 modules qui produit un JSON validé (Pydantic).',
-          'Benchmark de solutions du marché (build vs buy), qui a conduit à développer en interne.',
+          'Benchmark build vs buy face à SportsAI et SwingVision, qui a conduit à développer en interne.',
         ],
         en: [
           'Player tracking: fine-tuned YOLO detector, BoT-SORT, re-identification and pose estimation.',
@@ -41,7 +51,7 @@ export const EXPERIENCES: Experience[] = [
           'Court projection through a 17-point planar homography.',
           'Heuristic event detection (serves, hits, bounces).',
           '19-module statistics engine producing a validated JSON file (Pydantic).',
-          'Benchmark of market solutions (build vs buy), which led to an in-house build.',
+          'Build vs buy benchmark against SportsAI and SwingVision, which led to an in-house build.',
         ],
       },
       architecture: [
@@ -92,11 +102,11 @@ export const EXPERIENCES: Experience[] = [
           title: { fr: 'Limites', en: 'Limitations' },
           items: {
             fr: [
-              "La détection des frappes reste le point faible (précision d'environ 0,47) : trop de faux positifs, que j'ai réduits par filtrage de vitesse de balle, restriction de zone et fusion de séquences.",
+              "La détection des frappes reste le point faible (précision d'environ 0,47) : trop de faux positifs, réduits par filtrage de vitesse de balle, restriction de zone et fusion de séquences.",
               "Le POC est intégré au pipeline mais n'a pas été mis en production pendant le stage.",
             ],
             en: [
-              'Hit detection remains the weak spot (precision around 0.47): too many false positives, which I reduced with ball-speed filtering, zone restriction and sequence merging.',
+              'Hit detection remains the weak spot (precision around 0.47): too many false positives, reduced with ball-speed filtering, zone restriction and sequence merging.',
               'The proof of concept is integrated into the pipeline but was not put into production during the internship.',
             ],
           },
@@ -107,67 +117,71 @@ export const EXPERIENCES: Experience[] = [
   {
     slug: 'aleane',
     company: 'Aléane',
-    role: { fr: 'Mission freelance', en: 'Freelance mission' },
-    place: { fr: 'À distance', en: 'Remote' },
+    role: {
+      fr: 'Ingénieur IA & Full Stack — freelance',
+      en: 'AI & Full Stack engineer — freelance',
+    },
+    place: { fr: 'Paris', en: 'Paris, France' },
     period: { fr: 'oct. → nov. 2025', en: 'Oct → Nov 2025' },
     summary: {
-      fr: "SaaS d'analyse cutanée : mise en production réelle, frontend et backend déployés sur Google Cloud.",
-      en: 'Skin analysis SaaS: real production deployment, frontend and backend on Google Cloud.',
+      fr: "Développement et mise en production complète d'un SaaS d'analyse de la peau par IA : modèles de vision, API et site web sur Google Cloud.",
+      en: 'Built and shipped an AI skin analysis SaaS end to end: vision models, API and website on Google Cloud.',
     },
-    stack: ['Google Cloud', '[stack à préciser]'],
+    stack: ['PyTorch', 'EfficientNet', 'SimCLR', 'FastAPI', 'Google Cloud'],
+    thumb: 'skin',
     caseStudy: {
-      mediaPlaceholder: {
-        fr: "Capture de l'application (si autorisé)",
-        en: 'App screenshot (if allowed)',
+      highlights: {
+        problem: {
+          fr: 'Analyser une photo de visage pour conseiller des soins adaptés à la peau.',
+          en: 'Analyse a face photo to recommend skincare suited to the skin.',
+        },
+        did: {
+          fr: "Deux modèles de vision, une API et un site, du dataset jusqu'à la production.",
+          en: 'Two vision models, an API and a website, from dataset to production.',
+        },
+        result: {
+          fr: 'Une application en production réelle, frontend et backend sur Google Cloud.',
+          en: 'An application in real production, frontend and backend on Google Cloud.',
+        },
       },
       context: {
-        fr: "Aléane développe un SaaS d'analyse de la peau. Ma mission : amener l'application jusqu'en production. [Contexte à compléter]",
-        en: 'Aléane builds a skin analysis SaaS. My mission: take the application all the way to production. [Context to add]',
+        fr: "Aléane développe un SaaS d'analyse de la peau. Ma mission : concevoir les modèles d'IA et amener toute l'application jusqu'en production, en gérant le cycle complet, du développement au déploiement.",
+        en: 'Aléane builds a skin analysis SaaS. My mission: design the AI models and take the whole application to production, handling the full cycle from development to deployment.',
       },
       whatIDid: {
         fr: [
-          'Déploiement du frontend dans un bucket Google Cloud Storage.',
-          'Déploiement du backend sur Google Cloud.',
-          '[Autres réalisations à compléter]',
+          'Type de peau (5 classes) : EfficientNet-B3 pré-entraîné en auto-supervisé (SimCLR) sur des visages, puis affiné.',
+          'Problèmes de peau en multi-label (acné, points noirs, taches, cernes, pores, rougeurs, rides) : EfficientNet-B3.',
+          'API FastAPI : prédiction, recommandations, poids des modèles chargés depuis Google Cloud Storage.',
+          'Site web déployé en hébergement statique sur un bucket GCP, backend exposé en production.',
         ],
         en: [
-          'Frontend deployed to a Google Cloud Storage bucket.',
-          'Backend deployed on Google Cloud.',
-          '[Other work to add]',
+          'Skin type (5 classes): EfficientNet-B3 pre-trained self-supervised (SimCLR) on faces, then fine-tuned.',
+          'Multi-label skin issues (acne, blackheads, dark spots, eye bags, pores, redness, wrinkles): EfficientNet-B3.',
+          'FastAPI API: prediction, recommendations, model weights loaded from Google Cloud Storage.',
+          'Website deployed as static hosting on a GCP bucket, backend exposed in production.',
         ],
       },
       architecture: [
         {
-          title: { fr: 'Frontend', en: 'Frontend' },
-          detail: {
-            fr: 'Fichiers statiques dans un bucket GCP.',
-            en: 'Static files in a GCP bucket.',
-          },
+          title: { fr: 'Site web', en: 'Website' },
+          detail: { fr: 'Statique, bucket GCP.', en: 'Static, GCP bucket.' },
         },
         {
-          title: { fr: 'Backend', en: 'Backend' },
-          detail: {
-            fr: 'API déployée sur GCP. [Service à préciser]',
-            en: 'API deployed on GCP. [Service to specify]',
-          },
+          title: { fr: 'API', en: 'API' },
+          detail: { fr: 'FastAPI en production.', en: 'FastAPI in production.' },
         },
         {
-          title: { fr: 'Analyse', en: 'Analysis' },
-          detail: {
-            fr: "[Modèle d'analyse cutanée à préciser]",
-            en: '[Skin analysis model to specify]',
-          },
+          title: { fr: 'Type de peau', en: 'Skin type' },
+          detail: { fr: 'EfficientNet-B3 + SimCLR.', en: 'EfficientNet-B3 + SimCLR.' },
         },
-      ],
-      sections: [
         {
-          title: { fr: "Ce que j'ai appris", en: 'What I learned' },
-          items: {
-            fr: [
-              'Mettre une application en production pour de vrais utilisateurs, et pas seulement en démo. [À compléter]',
-            ],
-            en: ['Shipping an application to real users, not just as a demo. [To add]'],
-          },
+          title: { fr: 'Problèmes', en: 'Issues' },
+          detail: { fr: 'Multi-label, 7 classes.', en: 'Multi-label, 7 classes.' },
+        },
+        {
+          title: { fr: 'Conseils', en: 'Advice' },
+          detail: { fr: 'Recommandations de soins.', en: 'Skincare recommendations.' },
         },
       ],
     },
@@ -175,14 +189,15 @@ export const EXPERIENCES: Experience[] = [
   {
     slug: 'allegro',
     company: 'Allegro MicroSystems',
-    role: { fr: 'Stage', en: 'Internship' },
+    role: { fr: 'Développeur — stage', en: 'Developer — internship' },
     place: { fr: 'Prague, République tchèque', en: 'Prague, Czech Republic' },
     period: { fr: 'juil. → nov. 2023', en: 'Jul → Nov 2023' },
     summary: {
-      fr: '[Mission à compléter]',
-      en: '[Mission to add]',
+      fr: 'Application multiplateforme pour piloter et superviser des capteurs industriels : conception logicielle, interface utilisateur et intégration des flux de données des capteurs.',
+      en: 'Cross-platform application to control and monitor industrial sensors: software design, user interface and sensor data stream integration.',
     },
-    stack: [],
+    stack: ['C#', 'Xamarin'],
+    thumb: 'sensor',
   },
 ]
 
@@ -190,24 +205,28 @@ export const EDUCATION: Education[] = [
   {
     school: 'ESEO',
     degree: {
-      fr: "Diplôme d'ingénieur — [spécialité à préciser]",
-      en: 'Engineering degree (MSc) — [major to specify]',
+      fr: "Diplôme d'ingénieur, grande école d'ingénieurs",
+      en: 'Engineering degree (MSc), graduate school of engineering',
     },
-    period: { fr: '→ 2026', en: '→ 2026' },
+    period: { fr: '2020 → 2026', en: '2020 → 2026' },
   },
 ]
 
 const same = (items: string[]): Localized<string[]> => ({ fr: items, en: items })
 
+/** Skills from the CV, grouped by area. */
 export const SKILLS = {
-  vision: {
-    fr: ['YOLO', 'TrackNet', 'BoT-SORT', 'ReID / OSNet', 'Homographie', 'Estimation de pose'],
-    en: ['YOLO', 'TrackNet', 'BoT-SORT', 'ReID / OSNet', 'Homography', 'Pose estimation'],
-  },
-  ml: same(['PyTorch', 'Ultralytics', 'LangGraph', 'Ollama', 'RAG', 'MLflow', 'DVC']),
-  engineering: same(['Python', 'pytest', 'GitHub Actions', 'Pydantic', 'Google Cloud', 'Git']),
-  web: same(['React', 'TypeScript', 'Tailwind CSS']),
+  ml: same(['PyTorch', 'TensorFlow', 'Keras', 'Scikit-Learn', 'Ultralytics', 'OpenCV', 'MLflow']),
+  data: same(['SQL', 'NumPy', 'Pandas', 'XGBoost', 'Elasticsearch']),
+  llm: same(['LangGraph', 'Ollama', 'RAG', 'Pydantic']),
+  languages: same(['Python', 'C++', 'Java', 'C#', 'TypeScript']),
+  tools: same(['Git', 'Linux', 'Docker', 'DVC', 'FastAPI', 'GitHub Actions', 'Google Cloud']),
 } satisfies Record<string, Localized<string[]>>
+
+export const SPOKEN = {
+  fr: ['Français (natif)', 'Anglais (B2)'],
+  en: ['French (native)', 'English (B2)'],
+} satisfies Localized<string[]>
 
 export function findExperience(slug: string | undefined) {
   return EXPERIENCES.find((experience) => experience.slug === slug && experience.caseStudy)

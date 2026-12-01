@@ -19,12 +19,13 @@ export default function ProjectDetail() {
     <>
       <Seo title={project.title} description={project.summary[lang]} />
       <CaseStudyView
-        eyebrow={project.kind[lang]}
+        kicker={project.kind[lang]}
         title={project.title}
         summary={project.summary[lang]}
         stack={project.stack}
         study={project.caseStudy}
         backTo={path(lang, 'projects')}
+        tone="project"
         backLabel={t('nav.projects')}
       />
     </>

@@ -12,7 +12,7 @@
     "skip": "Skip to content"
   },
   "common": {
-    "available": "Available — first AI engineer role",
+    "available": "Open to a first role",
     "seeProjects": "See projects",
     "contactMe": "Get in touch",
     "downloadCv": "Download CV",
@@ -21,75 +21,87 @@
     "stack": "Stack",
     "links": "Links",
     "inProgress": "In progress",
-    "toProvide": "To provide"
+    "code": "Code"
   },
   "home": {
     "title": "Robin Nouteau",
-    "tagline": "I turn video into data.",
-    "intro": "ESEO engineer specialised in computer vision. Detection, tracking and homography applied to sports video analysis, from the model all the way to production.",
-    "statsTitle": "Key figures from the SPASH internship",
+    "role": "AI & Data Engineer",
+    "intro": "A recent ESEO engineering graduate, I build artificial intelligence solutions end to end: from raw data to the model, from prototype to production.",
+    "photoAlt": "Portrait of Robin Nouteau",
+    "domainsTitle": "What I do",
+    "statsTitle": "A few results",
     "featuredProjects": "Projects",
     "featuredExperiences": "Experience",
     "allProjects": "All projects",
     "allExperiences": "Full background",
     "ctaTitle": "Let's talk",
-    "ctaText": "I'm looking for a first role as an AI or computer vision engineer, in France or abroad.",
-    "seoTitle": "Robin Nouteau — AI & computer vision engineer",
-    "seoDescription": "Portfolio of Robin Nouteau, AI engineer specialised in computer vision for sports video analysis."
+    "ctaText": "I'm looking for a first role as an AI or Data engineer, in France or abroad.",
+    "seoTitle": "Robin Nouteau — AI & Data Engineer",
+    "seoDescription": "Portfolio of Robin Nouteau, AI & Data engineer: computer vision, machine learning, LLMs and agents."
+  },
+  "domains": {
+    "visionTitle": "Computer vision",
+    "vision": "Detection, tracking, homography and image classification, on sports video as well as photos.",
+    "dataTitle": "Data & machine learning",
+    "data": "Data preparation, classification models, reinforcement learning and rigorous evaluation.",
+    "llmTitle": "LLMs & agents",
+    "llm": "Tool-calling agents, RAG and local LLMs, served behind an API.",
+    "examples": "Examples"
   },
   "stats": {
-    "players": "F1 player tracking",
-    "ball": "F1 ball tracking",
-    "speed": "to process a 1-hour match",
-    "modules": "statistics modules"
+    "players": "F1 player tracking · SPASH",
+    "events": "F1 event detection · SportAI",
+    "species": "plant species recognised · RecoPlant",
+    "speed": "to analyse a 1-hour match · SPASH"
   },
   "projects": {
     "title": "Projects",
-    "intro": "My personal projects, from computer vision to LLM agents.",
+    "intro": "My personal and academic projects: computer vision, data, reinforcement learning, LLMs and agents.",
     "others": "Other projects",
-    "seoDescription": "Personal projects by Robin Nouteau: SportAI, TripPilot, RAG, chess AI."
+    "seoDescription": "Projects by Robin Nouteau: SportAI, TripPilot, RecoPlant, ChessAgent, OpenFood RAG."
   },
   "experiences": {
-    "title": "Professional experience",
+    "title": "Experience",
     "intro": "Internships and freelance work, from computer vision R&D to production deployment.",
     "period": "Period",
     "company": "Company",
     "what": "What I did",
     "education": "Education",
     "skills": "Skills",
+    "spoken": "Languages",
     "seoDescription": "Background of Robin Nouteau: SPASH, Aléane, Allegro MicroSystems, ESEO."
   },
   "skills": {
-    "vision": "Computer vision",
-    "ml": "ML / LLM",
-    "engineering": "Engineering",
-    "web": "Web"
+    "ml": "AI / Machine learning",
+    "data": "Data",
+    "llm": "LLMs & agents",
+    "languages": "Programming languages",
+    "tools": "Tools"
   },
   "detail": {
+    "problem": "The problem",
+    "did": "What I did",
+    "result": "The result",
     "context": "Context",
-    "whatIDid": "What I did",
+    "whatIDid": "In detail",
     "architecture": "Architecture",
-    "results": "Results",
-    "media": "Visual",
-    "notFoundTitle": "Page not found",
-    "notFoundText": "This project doesn't exist or has moved."
+    "results": "Results"
   },
   "about": {
     "title": "About",
-    "lead": "A recent ESEO graduate, I spent six months in SPASH's AI team building a pipeline that analyses tennis matches from a single camera.",
-    "p1": "What I enjoy: taking raw video and getting reliable data out of it. Detect, track, project onto the court, then count.",
-    "p2": "I'm now building SportAI, my own video analysis project, adding what school teaches little of: testing, continuous integration, MLOps.",
+    "lead": "A young AI engineer, I like taking a concrete problem all the way to a solution that actually runs: data, model, API, interface.",
+    "p1": "During my internship at SPASH, I built an end-to-end computer vision pipeline up to an integrated proof of concept. As a freelancer for Aléane, I shipped a complete AI application to production.",
+    "p2": "Alongside, I keep learning through my projects: SportAI for ML engineering (tests, CI, API, web app), TripPilot for LLM agents, RecoPlant for on-device mobile AI.",
     "howTitle": "How I work",
     "how1Title": "Simple first",
-    "how1": "I'd rather ship general code that works in 70% of cases than a solution tuned for a single one.",
+    "how1": "I'd rather ship general code that works in most cases than a solution tuned for a single one.",
     "how2Title": "Honest numbers",
     "how2": "I measure, compare against a baseline, and also show what doesn't work yet.",
     "how3Title": "Tested and versioned",
-    "how3": "Regression tests, CI and metric tracking are part of the project from day one.",
+    "how3": "Tests, continuous integration and metric tracking are part of the project from day one.",
     "elseTitle": "Away from the keyboard",
-    "else": "I run regularly. Based in Saumur, France, open to relocating, including abroad.",
-    "photo": "Photo of Robin",
-    "seoDescription": "Who Robin Nouteau is, AI and computer vision engineer."
+    "else": "Travel, tennis and programming. Based in Saumur, France, open to relocating, including abroad.",
+    "seoDescription": "Who Robin Nouteau is, AI & Data engineer."
   },
   "contact": {
     "title": "Contact",

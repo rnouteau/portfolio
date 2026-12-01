@@ -11,12 +11,13 @@ describe('routing', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: /Robin Nouteau/ }),
     ).toBeInTheDocument()
-    expect(screen.getByText('Je transforme de la vidéo en données.')).toBeInTheDocument()
+    expect(screen.getByText('Ingénieur spécialisé en IA et Data')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Portrait de Robin Nouteau' })).toBeInTheDocument()
   })
 
   it('renders the English home page', async () => {
     await renderRoute('/en')
-    expect(await screen.findByText('I turn video into data.')).toBeInTheDocument()
+    expect(await screen.findByText('AI & Data Engineer')).toBeInTheDocument()
   })
 
   it('redirects an unknown language to a valid one', async () => {
@@ -28,6 +29,13 @@ describe('routing', () => {
     await renderRoute('/fr/projets/sportai')
     expect(await screen.findByRole('heading', { level: 1, name: 'SportAI' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Architecture' })).toBeInTheDocument()
+    expect(screen.getByText('Le problème')).toBeInTheDocument()
+  })
+
+  it('shows the new RecoPlant case study', async () => {
+    await renderRoute('/en/projects/recoplant')
+    expect(await screen.findByRole('heading', { level: 1, name: 'RecoPlant' })).toBeInTheDocument()
+    expect(screen.getByText('species recognised')).toBeInTheDocument()
   })
 
   it('shows an experience case study under /experience in English', async () => {
@@ -51,7 +59,7 @@ describe('language switcher', () => {
     const [switcher] = screen.getAllByRole('link', { name: 'Read in English' })
     await userEvent.click(switcher!)
     await waitFor(() => expect(router.state.location.pathname).toBe('/en/projects/sportai'))
-    expect(await screen.findByRole('link', { name: 'Code on GitHub ↗' })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: 'Code on GitHub' })).toBeInTheDocument()
     expect(localStorage.getItem('lang')).toBe('en')
   })
 })

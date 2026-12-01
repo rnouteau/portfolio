@@ -35,6 +35,11 @@ describe('content', () => {
     for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9-]+$/)
   })
 
+  it('no placeholder text in brackets is published', () => {
+    const text = JSON.stringify([PROJECTS, EXPERIENCES, fr, en])
+    expect(text).not.toMatch(/\[(à|to) (compléter|préciser|add|specify)/i)
+  })
+
   it('every case study has the same number of bullets in both languages', () => {
     for (const item of [...PROJECTS, ...EXPERIENCES]) {
       const study = item.caseStudy
@@ -46,8 +51,8 @@ describe('content', () => {
     }
   })
 
-  it('SPASH, Aléane, SportAI and TripPilot have a detail page', () => {
+  it('SPASH, Aléane, SportAI, TripPilot and RecoPlant have a detail page', () => {
     const detailed = [...PROJECTS, ...EXPERIENCES].filter((i) => i.caseStudy).map((i) => i.slug)
-    expect(detailed.sort()).toEqual(['aleane', 'spash-tennis', 'sportai', 'trippilot'])
+    expect(detailed.sort()).toEqual(['aleane', 'recoplant', 'spash-tennis', 'sportai', 'trippilot'])
   })
 })

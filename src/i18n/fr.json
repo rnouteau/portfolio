@@ -12,7 +12,7 @@
     "skip": "Aller au contenu"
   },
   "common": {
-    "available": "Disponible — premier poste ingénieur IA",
+    "available": "Disponible pour un premier poste",
     "seeProjects": "Voir les projets",
     "contactMe": "Me contacter",
     "downloadCv": "Télécharger le CV",
@@ -21,75 +21,87 @@
     "stack": "Stack",
     "links": "Liens",
     "inProgress": "En cours",
-    "toProvide": "À fournir"
+    "code": "Code"
   },
   "home": {
     "title": "Robin Nouteau",
-    "tagline": "Je transforme de la vidéo en données.",
-    "intro": "Ingénieur ESEO spécialisé en vision par ordinateur. Détection, tracking et homographie appliqués à l'analyse vidéo du sport, du modèle jusqu'à la mise en production.",
-    "statsTitle": "Chiffres clés du stage SPASH",
+    "role": "Ingénieur spécialisé en IA et Data",
+    "intro": "Jeune ingénieur diplômé de l'ESEO, je conçois des solutions d'intelligence artificielle de bout en bout : de la donnée brute au modèle, du prototype à la mise en production.",
+    "photoAlt": "Portrait de Robin Nouteau",
+    "domainsTitle": "Ce que je fais",
+    "statsTitle": "Quelques résultats",
     "featuredProjects": "Projets",
     "featuredExperiences": "Expériences",
     "allProjects": "Tous les projets",
     "allExperiences": "Tout le parcours",
     "ctaTitle": "On en parle ?",
-    "ctaText": "Je cherche un premier poste d'ingénieur IA ou vision par ordinateur, en France ou à l'étranger.",
-    "seoTitle": "Robin Nouteau — Ingénieur IA & vision par ordinateur",
-    "seoDescription": "Portfolio de Robin Nouteau, ingénieur IA spécialisé en vision par ordinateur appliquée à l'analyse vidéo du sport."
+    "ctaText": "Je cherche un premier poste d'ingénieur IA ou Data, en France ou à l'étranger.",
+    "seoTitle": "Robin Nouteau — Ingénieur IA & Data",
+    "seoDescription": "Portfolio de Robin Nouteau, ingénieur spécialisé en IA et Data : vision par ordinateur, machine learning, LLM et agents."
+  },
+  "domains": {
+    "visionTitle": "Vision par ordinateur",
+    "vision": "Détection, tracking, homographie et classification d'images, sur vidéo de sport comme sur photo.",
+    "dataTitle": "Data & machine learning",
+    "data": "Préparation des données, modèles de classification, apprentissage par renforcement et évaluation rigoureuse.",
+    "llmTitle": "LLM & agents",
+    "llm": "Agents à appels d'outils, RAG et LLM locaux, intégrés derrière une API.",
+    "examples": "Exemples"
   },
   "stats": {
-    "players": "F1 tracking joueurs",
-    "ball": "F1 tracking balle",
-    "speed": "pour traiter 1 h de match",
-    "modules": "modules de statistiques"
+    "players": "F1 tracking joueurs · SPASH",
+    "events": "F1 détection d'événements · SportAI",
+    "species": "espèces de plantes reconnues · RecoPlant",
+    "speed": "pour analyser 1 h de match · SPASH"
   },
   "projects": {
     "title": "Projets",
-    "intro": "Mes projets personnels : de la vision par ordinateur aux agents LLM.",
+    "intro": "Mes projets personnels et académiques : vision par ordinateur, data, apprentissage par renforcement, LLM et agents.",
     "others": "Autres projets",
-    "seoDescription": "Projets personnels de Robin Nouteau : SportAI, TripPilot, RAG, IA d'échecs."
+    "seoDescription": "Projets de Robin Nouteau : SportAI, TripPilot, RecoPlant, ChessAgent, OpenFood RAG."
   },
   "experiences": {
-    "title": "Expériences professionnelles",
+    "title": "Expériences",
     "intro": "Stages et missions, de la R&D en vision par ordinateur à la mise en production.",
     "period": "Période",
     "company": "Entreprise",
     "what": "Ce que j'ai fait",
     "education": "Formation",
     "skills": "Compétences",
+    "spoken": "Langues",
     "seoDescription": "Parcours de Robin Nouteau : SPASH, Aléane, Allegro MicroSystems, ESEO."
   },
   "skills": {
-    "vision": "Vision par ordinateur",
-    "ml": "ML / LLM",
-    "engineering": "Ingénierie",
-    "web": "Web"
+    "ml": "IA / Machine learning",
+    "data": "Data",
+    "llm": "LLM & agents",
+    "languages": "Langages",
+    "tools": "Outils"
   },
   "detail": {
+    "problem": "Le problème",
+    "did": "Ce que j'ai fait",
+    "result": "Le résultat",
     "context": "Contexte",
-    "whatIDid": "Ce que j'ai fait",
+    "whatIDid": "En détail",
     "architecture": "Architecture",
-    "results": "Résultats",
-    "media": "Visuel",
-    "notFoundTitle": "Page introuvable",
-    "notFoundText": "Ce projet n'existe pas ou a changé d'adresse."
+    "results": "Résultats"
   },
   "about": {
     "title": "À propos",
-    "lead": "Fraîchement diplômé de l'ESEO, j'ai passé six mois dans l'équipe IA de SPASH à construire un pipeline d'analyse de matchs de tennis à partir d'une seule caméra.",
-    "p1": "Ce qui me plaît : prendre une vidéo brute et en sortir des données fiables. Détecter, suivre, projeter sur le terrain, puis compter.",
-    "p2": "Aujourd'hui je continue sur SportAI, mon propre projet d'analyse vidéo, en y ajoutant ce qu'on apprend peu à l'école : tests, intégration continue, MLOps.",
+    "lead": "Jeune ingénieur IA, j'aime prendre un problème concret et le mener jusqu'à une solution qui tourne vraiment : données, modèle, API, interface.",
+    "p1": "Pendant mon stage chez SPASH, j'ai construit un pipeline de vision par ordinateur de bout en bout, jusqu'au POC intégré. En freelance chez Aléane, j'ai mis en production une application d'IA complète.",
+    "p2": "À côté, je continue à apprendre par mes projets : SportAI pour l'ingénierie ML (tests, CI, API, app web), TripPilot pour les agents LLM, RecoPlant pour l'IA embarquée sur mobile.",
     "howTitle": "Ma façon de travailler",
     "how1Title": "Simple d'abord",
-    "how1": "Je préfère un code général qui marche dans 70 % des cas à une solution réglée pour un seul.",
+    "how1": "Je préfère un code général qui marche dans la plupart des cas à une solution réglée pour un seul.",
     "how2Title": "Des chiffres honnêtes",
     "how2": "Je mesure, je compare à une référence et je montre aussi ce qui ne marche pas encore.",
     "how3Title": "Testé et versionné",
-    "how3": "Tests de non-régression, CI et suivi des métriques font partie du projet dès le début.",
+    "how3": "Tests, intégration continue et suivi des métriques font partie du projet dès le début.",
     "elseTitle": "En dehors du code",
-    "else": "Je cours régulièrement. Basé à Saumur, ouvert à la mobilité, y compris à l'étranger.",
-    "photo": "Photo de Robin",
-    "seoDescription": "Qui est Robin Nouteau, ingénieur IA et vision par ordinateur."
+    "else": "Voyages, tennis et programmation. Basé à Saumur, ouvert à la mobilité, y compris à l'étranger.",
+    "seoDescription": "Qui est Robin Nouteau, ingénieur spécialisé en IA et Data."
   },
   "contact": {
     "title": "Contact",

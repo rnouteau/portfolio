@@ -10,10 +10,14 @@ test('a visitor can browse from home to a case study', async ({ page, isMobile }
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Robin Nouteau')
 
   if (isMobile) await page.getByRole('button', { name: 'Ouvrir le menu' }).click()
-  await page.getByRole('link', { name: './projets' }).first().click()
+  await page
+    .getByRole('navigation', { name: 'Navigation principale' })
+    .getByRole('link', { name: 'Projets' })
+    .first()
+    .click()
   await expect(page).toHaveURL('/fr/projets')
 
-  await page.getByRole('link', { name: 'SportAI' }).click()
+  await page.getByRole('link', { name: 'SportAI', exact: true }).first().click()
   await expect(page).toHaveURL('/fr/projets/sportai')
   await expect(page.getByRole('heading', { level: 1, name: 'SportAI' })).toBeVisible()
   await expect(page).toHaveTitle(/SportAI/)

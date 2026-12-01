@@ -43,24 +43,26 @@ e2e/                      Tests Playwright
 
 **Langues.** La langue est dans l'URL (`/fr/projets`, `/en/projects`). `src/lib/routes.ts` traduit les segments d'URL et permet de changer de langue en restant sur la même page. Les textes de l'interface sont dans `src/i18n/*.json` ; le contenu (projets, expériences) est écrit dans les deux langues dans `src/data/`. Un test vérifie que les deux fichiers de traduction ont exactement les mêmes clés.
 
-**Pages de détail.** Un projet ou une expérience qui possède un `caseStudy` obtient automatiquement sa page (`/fr/projets/sportai`, `/fr/experiences/spash-tennis`), toutes construites sur le même plan par `CaseStudyView`.
+**Pages de détail.** Un projet ou une expérience qui possède un `caseStudy` obtient automatiquement sa page (`/fr/projets/sportai`, `/fr/experiences/spash-tennis`), toutes construites sur le même plan par `CaseStudyView` : résumé en 3 points, contexte, schéma d'architecture, détail, résultats.
+
+**Couleurs.** Chaque catégorie a sa couleur : vert citron pour les projets, bleu ciel pour les expériences (`src/lib/tone.ts`, thème dans `src/index.css`). Les vignettes des cartes sont des motifs dessinés en SVG (`src/components/Thumb.tsx`), à remplacer par de vraies captures quand elles existent.
 
 **Formulaire.** `ContactForm` valide dans le navigateur puis envoie à Netlify Forms (le formulaire est déclaré dans `index.html` pour être détecté au déploiement). Un champ caché piège les robots.
 
-**Animations.** Motion, chargé en version allégée (`LazyMotion`). Toutes les animations sont coupées si le système demande de réduire les mouvements.
+**Animations.** Motion, chargé en version allégée (`LazyMotion`) : apparitions au défilement, compteurs, survol des cartes, transitions de page. Les halos du haut de l'accueil sont en CSS pur. Toutes les animations sont coupées si le système demande de réduire les mouvements.
 
 ## Modifier le contenu
 
 - Un projet ou une expérience : `src/data/projects.ts`, `src/data/experiences.ts`
 - Liens, e-mail, CV : `src/data/site.ts`
 - Textes de l'interface : `src/i18n/fr.json` et `src/i18n/en.json`
-- CV : remplacer `public/cv/robin-nouteau-cv-fr.pdf` et `-en.pdf`
-- Photo : remplacer le `Placeholder` dans `src/pages/About.tsx`
+- CV : `public/cv/robin-nouteau-cv-fr.pdf` ; `-en.pdf` est pour l'instant une copie du CV français, à remplacer par un CV en anglais
+- Photo : `public/photo-robin.webp` et `.jpg` (idéalement au moins 800 px de haut)
 
-Les textes entre crochets `[…]` sont à compléter.
+Un test vérifie qu'aucun texte provisoire entre crochets n'est publié.
 
 ## Déploiement
 
 Netlify construit et publie `main` automatiquement, avec un aperçu pour chaque pull request (`netlify.toml`). La CI GitHub Actions lance lint, formatage, types, tests et couverture, build, tests Playwright (bureau + mobile) et un audit Lighthouse (objectif ≥ 90).
 
-Après le premier déploiement, remplacer `https://robin-nouteau.netlify.app` par l'adresse réelle dans `src/data/site.ts`, `public/sitemap.xml` et `public/robots.txt`.
+Après le premier déploiement, remplacer `https://robinnouteau.netlify.app` par l'adresse réelle dans `src/data/site.ts`, `public/sitemap.xml` et `public/robots.txt`.

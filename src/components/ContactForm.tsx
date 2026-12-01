@@ -21,7 +21,7 @@ async function submitToNetlify(values: ContactValues, botField: string) {
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
 const input =
-  'w-full rounded-md border bg-canvas px-4 py-3 text-ink placeholder:text-ink-muted transition-colors focus:border-accent focus:outline-none'
+  'w-full rounded-xl border bg-canvas px-4 py-3 text-ink placeholder:text-ink-muted transition-colors focus:border-accent focus:outline-none'
 
 export function ContactForm() {
   const { t } = useTranslation()
@@ -96,7 +96,7 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <p role="status" className="rounded-xl border border-accent bg-surface p-8 text-lg text-ink">
+      <p role="status" className="rounded-2xl border border-accent bg-surface p-8 text-lg text-ink">
         {t('contact.success')}
       </p>
     )
@@ -108,7 +108,7 @@ export function ContactForm() {
       method="POST"
       noValidate
       onSubmit={handleSubmit}
-      className="flex flex-col gap-6 rounded-xl border border-line bg-surface p-6 md:p-8"
+      className="flex flex-col gap-6 rounded-2xl border border-line bg-surface p-6 md:p-8"
     >
       {field('name', t('contact.name'), 'text', 'name')}
       {field('email', t('contact.email'), 'email', 'email')}
@@ -136,7 +136,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="inline-flex min-h-11 w-fit items-center rounded-md bg-accent px-6 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-strong disabled:opacity-60"
+        className="inline-flex min-h-11 w-fit items-center rounded-full bg-accent px-7 py-3 font-semibold text-on-accent transition hover:-translate-y-0.5 hover:bg-accent-strong disabled:opacity-60"
       >
         {status === 'sending' ? t('contact.sending') : t('contact.send')}
       </button>

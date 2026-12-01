@@ -60,12 +60,12 @@ export function CourtVisual() {
 
       {/* Player far from the camera */}
       <m.div
-        className="absolute h-[15%] w-[9%] border-2 border-detect-2"
+        className="absolute h-[15%] w-[9%] border-2 border-sky"
         style={{ left: '34%', top: '9%' }}
         animate={reduce ? undefined : { left: ['30%', '42%'] }}
         transition={loop(2.6)}
       >
-        <span className="absolute -top-6 left-[-2px] bg-detect-2 px-1.5 py-0.5 font-mono text-[11px] whitespace-nowrap text-on-accent">
+        <span className="absolute -top-6 left-[-2px] bg-sky px-1.5 py-0.5 font-mono text-[11px] whitespace-nowrap text-on-accent">
           player_2 0.91
         </span>
       </m.div>
