@@ -66,16 +66,28 @@ export function ProjectCard({ project, large = false }: { project: Project; larg
             ) : (
               <span />
             )}
-            {detail && project.repo && (
-              <a
-                href={project.repo}
-                target="_blank"
-                rel="noreferrer"
-                className="relative z-10 inline-flex min-h-11 items-center text-ink-muted transition-colors hover:text-ink"
-              >
-                {t('common.code')} ↗<span className="sr-only"> : {project.title}</span>
-              </a>
-            )}
+            <div className="flex items-center gap-4">
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`relative z-10 inline-flex min-h-11 items-center transition-colors ${tone.text} hover:text-ink`}
+                >
+                  {t('common.demo')} ↗<span className="sr-only"> : {project.title}</span>
+                </a>
+              )}
+              {detail && project.repo && (
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="relative z-10 inline-flex min-h-11 items-center text-ink-muted transition-colors hover:text-ink"
+                >
+                  {t('common.code')} ↗<span className="sr-only"> : {project.title}</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>
