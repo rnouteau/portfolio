@@ -63,7 +63,13 @@ jobs:
         with:
           name: dist
           path: dist
-      - run: npx playwright install --with-deps chromium
+      # The runner already has Chromium's system libraries; --with-deps only added optional
+      # fonts through apt, which failed when Ubuntu's mirrors timed out. Cache the browser.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
