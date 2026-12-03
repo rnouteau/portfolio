@@ -42,6 +42,8 @@ export interface Project {
   thumb: Thumb
   /** Public GitHub repository, if any. */
   repo?: string
+  /** Public live demo, if any. */
+  demo?: string
   status?: 'in-progress'
   featured?: boolean
   /** Only projects with a case study get their own page. */

@@ -51,6 +51,13 @@ describe('content', () => {
     }
   })
 
+  it('every live demo is an https link', () => {
+    for (const project of PROJECTS) {
+      if (project.demo) expect(project.demo, project.slug).toMatch(/^https:\/\//)
+    }
+    expect(PROJECTS.find((p) => p.slug === 'sportai')?.demo).toBeDefined()
+  })
+
   it('SPASH, Aléane, SportAI, TripPilot and RecoPlant have a detail page', () => {
     const detailed = [...PROJECTS, ...EXPERIENCES].filter((i) => i.caseStudy).map((i) => i.slug)
     expect(detailed.sort()).toEqual(['aleane', 'recoplant', 'spash-tennis', 'sportai', 'trippilot'])

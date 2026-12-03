@@ -5,6 +5,7 @@ const code = (repo: string) => ({
   label: { fr: 'Code sur GitHub', en: 'Code on GitHub' },
   href: `${GH}/${repo}`,
 })
+const SPORTAI_DEMO = 'https://sportai-frontend-468132687281.europe-west1.run.app/'
 
 /** Personal projects, in display order. Projects with a case study get their own page. */
 export const PROJECTS: Project[] = [
@@ -16,9 +17,19 @@ export const PROJECTS: Project[] = [
       fr: "Pipeline d'analyse vidéo de tennis : détection de la balle, des joueurs et du court, événements de jeu et statistiques, affichés dans une app web React + TypeScript.",
       en: 'Tennis video analysis pipeline: ball, player and court detection, game events and statistics, shown in a React + TypeScript web app.',
     },
-    stack: ['PyTorch', 'YOLO11', 'TrackNet', 'FastAPI', 'React', 'pytest', 'GitHub Actions'],
+    stack: [
+      'PyTorch',
+      'YOLO11',
+      'TrackNet',
+      'FastAPI',
+      'React',
+      'Docker',
+      'Cloud Run',
+      'GitHub Actions',
+    ],
     thumb: 'court',
     repo: `${GH}/SportAI`,
+    demo: SPORTAI_DEMO,
     status: 'in-progress',
     featured: true,
     caseStudy: {
@@ -48,6 +59,7 @@ export const PROJECTS: Project[] = [
           'Rendus : vidéo annotée et cartes de chaleur des joueurs.',
           'API FastAPI en lecture seule et app web React + TypeScript : vidéo avec frise des événements, carte des rebonds, statistiques par joueur.',
           'Qualité : tests unitaires, d’intégration et de non-régression, couverture Codecov, CI GitHub Actions avec suivi nocturne du F1.',
+          'Mise en ligne : images Docker (API légère sans PyTorch, frontend nginx multi-stage), démo publique sur Google Cloud Run, analyses servies depuis un bucket Cloud Storage, CI qui construit et teste les images.',
         ],
         en: [
           'Three models: TrackNet (TorchScript) for the ball, YOLO for players, YOLO11 pose for the 14 court keypoints and the homography.',
@@ -55,6 +67,7 @@ export const PROJECTS: Project[] = [
           'Outputs: annotated video and player heatmaps.',
           'Read-only FastAPI API and a React + TypeScript web app: video with an event timeline, bounce map, per-player stats.',
           'Quality: unit, integration and regression tests, Codecov coverage, GitHub Actions CI with nightly F1 tracking.',
+          'Deployment: Docker images (lightweight API without PyTorch, multi-stage nginx frontend), public demo on Google Cloud Run, analyses served from a Cloud Storage bucket, CI that builds and tests the images.',
         ],
       },
       architecture: [
@@ -81,6 +94,13 @@ export const PROJECTS: Project[] = [
         {
           title: { fr: 'App web', en: 'Web app' },
           detail: { fr: 'React, TypeScript, Tailwind.', en: 'React, TypeScript, Tailwind.' },
+        },
+        {
+          title: { fr: 'Cloud', en: 'Cloud' },
+          detail: {
+            fr: 'Docker, Cloud Run, Cloud Storage.',
+            en: 'Docker, Cloud Run, Cloud Storage.',
+          },
         },
       ],
       results: [
@@ -110,17 +130,20 @@ export const PROJECTS: Project[] = [
             fr: [
               'Ré-identification des joueurs aux changements de côté.',
               'Pipelines d’entraînement reproductibles.',
-              'Docker, déploiement cloud et Kubernetes.',
+              'Orchestration Kubernetes.',
             ],
             en: [
               'Player re-identification across side changes.',
               'Reproducible training pipelines.',
-              'Docker, cloud deployment and Kubernetes.',
+              'Kubernetes orchestration.',
             ],
           },
         },
       ],
-      links: [code('SportAI')],
+      links: [
+        { label: { fr: 'Démo en ligne', en: 'Live demo' }, href: SPORTAI_DEMO },
+        code('SportAI'),
+      ],
     },
   },
   {
