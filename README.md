@@ -24,6 +24,20 @@ npm run dev          # http://localhost:5173
 
 Un hook Git (husky + lint-staged) lint et formate les fichiers modifiés à chaque commit.
 
+## v3 · carte fantasy (en cours, branche `v3`)
+
+La v3 remplace l'accueil par une carte fantasy originale (aucun élément de Riot Games) : un aigle guide le visiteur du monde vers les territoires « Projets » et « Expériences », puis vers chaque lieu. La vue classique reste disponible.
+
+Les cartes sont générées par un script de rendu procédural (relief, biomes, bâtiments en SVG), puis exportées en couches dans `public/maps/` :
+
+| Fichier                             | Contenu                                                         |
+| ----------------------------------- | --------------------------------------------------------------- |
+| `<carte>.webp`, `<carte>-1280.webp` | Fond de carte (relief, eau, bâtiments), en 2560 et 1280 px      |
+| `<carte>-trees-{a,b}[-1280].webp`   | Deux calques d'arbres transparents, animés en léger balancement |
+| `<carte>-life.svg`                  | Éléments vivants (bateaux, fumées, drapeaux, moulins, vagues)   |
+
+`<carte>` vaut `world`, `projets` ou `experiences`. Les deux cartes de territoire sont de vrais zooms de la carte du monde (mêmes côtes, mêmes lieux). Les animations du SVG s'arrêtent si l'appareil demande de réduire les mouvements.
+
 ## Architecture
 
 ```

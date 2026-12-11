@@ -20,7 +20,19 @@
   --color-sky-strong: #8ad9ff;
   --color-on-accent: #0e1013;
 
+  /* v3 · fantasy map: parchment, map ink and gold (used by the map and the hero sheets) */
+  --color-parch: #f6ecd5;
+  --color-parch-deep: #efe2c4;
+  --color-card: #fbf7ef;
+  --color-map-ink: #3b2f22;
+  --color-map-ink-soft: #5d4d3b;
+  --color-gold: #c8962e;
+  --color-gold-light: #ffd66b;
+  --color-sea: #2f5a70;
+
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-fantasy: 'Cinzel', 'Times New Roman', serif;
+  --font-rounded: 'Nunito', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Barlow Condensed', 'Arial Narrow', ui-sans-serif, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
